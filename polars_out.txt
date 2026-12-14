@@ -1,0 +1,62 @@
+=== explain(optimized=True) ===
+SORT BY [col("city"), col("ay")]
+  AGGREGATE[maintain_order: false]
+    [col("amount").sum().round().alias("gəlir")] BY [col("city"), col("ay")]
+    FROM
+    simple π 3/3 ["city", "ay", "amount"]
+       WITH_COLUMNS:
+       [col("order_date").dt.month().alias("ay")] 
+        FILTER col("city") != "Naməlum"
+        FROM
+           WITH_COLUMNS:
+           [col("city").fill_null(["Naməlum"])] 
+            simple π 3/3 ["order_date", "amount", "city"]
+              LEFT JOIN:
+              LEFT PLAN ON: [col("customer_id")]
+                simple π 3/3 ["order_date", "amount", ... 1 other column]
+                  FILTER col("status") == "completed"
+                  FROM
+                    simple π 4/4 ["order_date", "amount", ... 2 other columns]
+                       WITH_COLUMNS:
+                       [col("status").str.to_lowercase()] 
+                        simple π 4/4 ["customer_id", "order_date", ... 2 other columns]
+                          FILTER col("la") <= (col("med") + (7.413 * col("mad")))
+                          FROM
+                            simple π 7/7 ["customer_id", "order_date", ... 5 other columns]
+                              simple π 7/7 ["customer_id", "order_date", ... 5 other columns]
+                                 WITH_COLUMNS:
+                                 [((col("la") - col("__POLARS_CSER_0x100000008"))).abs().median().alias("mad"), col("__POLARS_CSER_0x100000008").alias("med")] 
+                                   WITH_COLUMNS:
+                                   [col("la").median().alias("__POLARS_CSER_0x100000008")] 
+                                     WITH_COLUMNS:
+                                     [col("amount").log([dyn float: 2.718281828459045]).alias("la")] 
+                                      FILTER col("order_date").is_between([2026-01-01, 2027-01-01])
+                                      FROM
+                                         WITH_COLUMNS:
+                                         [col("order_date").str.strptime(["raise"])] 
+                                          simple π 4/4 ["customer_id", "order_date", ... 2 other columns]
+                                            UNIQUE[maintain_order: false, keep_strategy: Any] BY None
+                                              Csv SCAN [orders_2026201198.csv]
+                                              PROJECT */5 COLUMNS
+                                              SELECTION: (col("amount").is_not_null() & (col("amount") > 0.0))
+                                              ESTIMATED ROWS: 64638
+              RIGHT PLAN ON: [col("customer_id")]
+                 WITH_COLUMNS:
+                 [col("city").str.strip_chars([null]).str.to_lowercase().replace_strict([["baki", "bakı", … "lənkəran"], ["Bakı", "Bakı", … "Lənkəran"]])] 
+                  simple π 2/2 ["customer_id", "city"]
+                    UNIQUE[maintain_order: false, keep_strategy: Any] BY None
+                      NDJson SCAN [customers_2026201198.jsonl]
+                      PROJECT */4 COLUMNS
+              END LEFT JOIN
+clean rows: 60468
+shape: (4, 13)
+┌──────────┬──────────┬──────────┬──────────┬───┬──────────┬──────────┬──────────┬──────────┐
+│ city     ┆ 1        ┆ 2        ┆ 3        ┆ … ┆ 9        ┆ 10       ┆ 11       ┆ 12       │
+│ ---      ┆ ---      ┆ ---      ┆ ---      ┆   ┆ ---      ┆ ---      ┆ ---      ┆ ---      │
+│ str      ┆ f64      ┆ f64      ┆ f64      ┆   ┆ f64      ┆ f64      ┆ f64      ┆ f64      │
+╞══════════╪══════════╪══════════╪══════════╪═══╪══════════╪══════════╪══════════╪══════════╡
+│ Bakı     ┆ 29941.42 ┆ 30527.16 ┆ 30215.65 ┆ … ┆ 31875.29 ┆ 30666.0  ┆ 31586.0  ┆ 26797.32 │
+│ Gəncə    ┆ 25326.43 ┆ 31089.82 ┆ 28159.73 ┆ … ┆ 29523.14 ┆ 29325.08 ┆ 28303.91 ┆ 28233.13 │
+│ Lənkəran ┆ 29562.06 ┆ 30773.32 ┆ 26645.23 ┆ … ┆ 31909.9  ┆ 27781.9  ┆ 27666.57 ┆ 31510.75 │
+│ Sumqayıt ┆ 27383.16 ┆ 26376.76 ┆ 29156.97 ┆ … ┆ 30354.56 ┆ 29364.36 ┆ 27722.78 ┆ 27363.02 │
+└──────────┴──────────┴──────────┴──────────┴───┴──────────┴──────────┴──────────┴──────────┘

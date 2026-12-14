@@ -1,0 +1,15 @@
+{
+ "pandas_s": [
+  0.122,
+  0.12,
+  0.117
+ ],
+ "polars_s": [
+  0.021,
+  0.018,
+  0.018
+ ],
+ "pandas_median_s": 0.12,
+ "polars_median_s": 0.018,
+ "speedup_x": 6.6
+}

@@ -1,0 +1,12 @@
+﻿addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
+C1_müştəri_dublikat_sil,2231,2198,33,Eyni customer_id və eyni məzmunlu təkrar sətirlər; birləşdirmədə sətir artımı yaradardı
+C2_şəhər_standartlaşdır,2198,2198,1344,11 yazılış variantı 4 şəhərə gətirildi (strip + NFC + casefold + lüğət)
+C3_telefon_standartlaşdır,2198,2198,2198,3 format (+994 50 / 050- / (055)) vahid +994XXXXXXXXX formatına
+C4_email_boş_saxla,2198,2198,82,Email analizdə istifadə olunmur; uydurma doldurmaq əvəzinə NULL saxlanıldı
+O1_sifariş_dublikat_sil,61567,61198,369,Tam eyni sətirlər (order_id təkrarlanır)
+O2_amount_boş_sil,61198,61013,185,amount='N/A' - məbləği bilmədən gəliri hesablamaq olmaz; doldurmaq uydurma olardı
+O3_mənfi_məbləğ_sil,61013,60717,296,Mənfi məbləğ düzgün deyil (qaytarma statusu və ya sütunu yoxdur)
+O4_tarix_2027_sil,60717,60600,117,Sifariş tarixi data dövrünün (2026) xaricində - 15.03.2027 gələcək tarix
+O5_outlier_sil,60600,60468,132,Log-miqyasda robust 5-sigma həddi (1852.94) üzərindəki məbləğlər (təxminən x500 səhvi)
+O6_status_kiçik_hərf,60468,60468,15119,'Completed' və 'completed' eyni statusdur
+M1_birləşdir_left_validate_m:1,60468,60468,765,"Müştərisi tapılmayan sifarişlər silinmədi, city='Naməlum' qeyd olundu (gəlir itməsin)"

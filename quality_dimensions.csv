@@ -1,0 +1,13 @@
+﻿ölçü,problem,say_xam_datada,necə_yoxlandı
+tamlıq,orders.amount='N/A' (boş),186,isna().sum()
+tamlıq,customers.email boş,82,isna().sum()
+unikallıq,orders tam təkrar sətir,369,duplicated().sum()
+unikallıq,customers təkrar sətir (customer_id təkrarı),33,duplicated().sum()
+düzgünlük,amount mənfi,302,(amount<0).sum()
+ardıcıllıq,status 'Completed' (böyük hərflə),15393,value_counts()
+ardıcıllıq,city: standart olmayan yazılış (Bakı/Gəncə/Sumqayıt/Lənkəran xaricində),1359,value_counts(): 11 variant
+ardıcıllıq,phone: 3 fərqli format,1514,str.startswith: +994 olmayan
+ardıcıllıq,orders.customer_id customers-də yoxdur (referans bütövlüyü),781,isin() / merge indicator
+vaxtında olma,"order_date 2026-dan kənar (15.03.2027, gələcək)",118,dt.year != 2026
+dəqiqlik,"amount outlier (> 1858, təxminən x500)",134,log-miqyas robust 5-sigma
+yoxlama,city NFC fərqi (unicode normalizasiya) - problem YOXDUR,0,unicodedata.normalize('NFC')
